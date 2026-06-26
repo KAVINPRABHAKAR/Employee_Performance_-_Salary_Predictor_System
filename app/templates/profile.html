@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Profile: {{ employee.name }}{% endblock %}
+{% block breadcrumb %}Employee Profile{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="bg-primary" style="height: 100px;"></div>
+                
+                <div class="card-body p-4 text-center" style="margin-top: -50px;">
+                    <div class="bg-white p-1 rounded-circle d-inline-block shadow-sm mb-3">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" 
+                             style="width: 100px; height: 100px; font-size: 2.5rem; border: 4px solid #fff;">
+                            {{ employee.name[0] | upper }}
+                        </div>
+                    </div>
+
+                    <h2 class="fw-bold text-dark mb-1">{{ employee.name }}</h2>
+                    <p class="text-primary fw-medium mb-4">{{ employee.designation }} • {{ employee.department }}</p>
+
+                    <div class="row g-3 mb-4 text-start">
+                        <div class="col-12">
+                            <div class="p-3 bg-light rounded-3">
+                                <label class="small text-muted text-uppercase fw-bold mb-1 d-block" style="font-size: 0.7rem;">Email Address</label>
+                                <div class="text-dark fw-medium">{{ employee.email }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 h-100">
+                                <label class="small text-muted text-uppercase fw-bold mb-1 d-block" style="font-size: 0.7rem;">Annual Compensation</label>
+                                <div class="text-dark fw-bold text-success">${{ "{:,.0f}".format(employee.salary) }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light rounded-3 h-100">
+                                <label class="small text-muted text-uppercase fw-bold mb-1 d-block" style="font-size: 0.7rem;">Performance Rating</label>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="text-dark fw-bold">{{ employee.performance_score }}</span>
+                                    <div class="progress flex-grow-1" style="height: 6px; border-radius: 10px;">
+                                        <div class="progress-bar rounded-pill {% if employee.performance_score >= 4 %}bg-success{% elif employee.performance_score >= 3 %}bg-warning{% else %}bg-danger{% endif %}" 
+                                             style="width: {{ (employee.performance_score / 5) * 100 }}%">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="/employees/edit/{{ employee.id }}" class="btn btn-primary rounded-3 py-2 shadow-sm">
+                            <i class="bi bi-pencil-square me-2"></i>Edit Profile
+                        </a>
+                        <a href="/employees" class="btn btn-outline-secondary border-0 rounded-3 py-2">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Directory
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-center text-muted small mt-4">
+                Employee ID: #{{ employee.id }} • Status: <span class="text-success fw-bold">Active</span>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

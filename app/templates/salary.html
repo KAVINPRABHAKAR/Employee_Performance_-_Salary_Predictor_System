@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Salary Analysis{% endblock %}
+{% block breadcrumb %}Salary Analytics{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5 no-print">
+    <div>
+        <h2 class="fw-bold text-dark mb-1">Financial Intelligence</h2>
+        <p class="text-muted mb-0">Executive payroll distribution and budget benchmarks</p>
+    </div>
+    <div class="dropdown">
+        <button class="btn btn-dark shadow-sm rounded-3 px-4 dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-download me-2"></i>Export Reports
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3">
+            <li><a class="dropdown-item py-2" href="javascript:window.print()"><i class="bi bi-file-earmark-pdf me-2 text-danger"></i>Professional PDF</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item py-2" href="/analytics/export/csv"><i class="bi bi-filetype-csv me-2 text-primary"></i>CSV Spreadsheet</a></li>
+            <li><a class="dropdown-item py-2" href="/analytics/export/excel"><i class="bi bi-file-earmark-excel me-2 text-success"></i>Excel Workbook</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="d-none d-print-block mb-4">
+    <h1 class="fw-bold text-dark border-bottom border-3 pb-2">HR ELITE | Financial Intelligence Report</h1>
+    <div class="d-flex justify-content-between mt-3">
+        <p class="mb-0"><strong>Report Type:</strong> Executive Payroll Summary</p>
+        <p class="mb-0"><span id="currentDate"></span></p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5 no-print">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 rounded-4 bg-dark text-white h-100">
+            <small class="text-white-50 fw-semibold text-uppercase">Total Expenditure</small>
+            <h2 class="display-6 fw-bold mt-2">${{ stats.total_budget }}</h2>
+            <div class="mt-auto pt-3">
+                <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25 px-3">
+                    Within Fiscal Limit
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 rounded-4 bg-white h-100">
+            <small class="text-muted fw-semibold text-uppercase">Avg. Market Salary</small>
+            <h2 class="display-6 fw-bold mt-2 text-primary">${{ stats.avg_salary }}</h2>
+            <p class="text-muted small mt-2">Mean compensation per capita</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm p-4 rounded-4 bg-white border-start border-primary border-5 h-100">
+            <small class="text-muted fw-semibold text-uppercase">90th Percentile (Elite)</small>
+            <h2 class="display-6 fw-bold mt-2 text-dark">${{ stats.salary_90th }}</h2>
+            <p class="text-success small mt-2">Top 10% Talent Benchmark</p>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5 print-no-shadow">
+    <div class="card-header bg-white py-4 px-4 border-0 no-print">
+        <h5 class="fw-bold mb-0">Departmental Financial Breakdown</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0 print-styled-table">
+            <thead class="bg-light text-muted small text-uppercase">
+                <tr>
+                    <th class="ps-4 py-3">Department</th>
+                    <th class="py-3 text-primary">Avg. Salary</th>
+                    <th class="py-3">Max Earners (Elite)</th>
+                    <th class="py-3">Min Earners (Entry)</th>
+                    <th class="py-3">Headcount</th>
+                    <th class="py-3">Utilization</th>
+                    <th class="text-end pe-4 py-3 no-print">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dept, count in stats.dept_breakdown.items() %}
+                {% set detail = stats.dept_details[dept] %}
+                <tr>
+                    <td class="ps-4 fw-bold text-dark">{{ dept }}</td>
+                    <td class="fw-bold text-primary">${{ detail.avg }}</td>
+                    
+                    <td>
+                        <div class="fw-bold text-dark">${{ detail.max_val }}</div>
+                        <div class="small text-success fw-medium">{{ detail.max_name }}</div>
+                    </td>
+
+                    <td>
+                        <div class="text-muted">${{ detail.min_val }}</div>
+                        <div class="small text-muted" style="font-size: 0.75rem;">{{ detail.min_name }}</div>
+                    </td>
+
+                    <td>
+                        <a href="/employees?dept_filter={{ dept }}" class="btn btn-sm btn-light border rounded-pill px-3 fw-bold text-primary shadow-sm hover-elevate no-print">
+                            <i class="bi bi-people-fill me-2"></i> {{ count }}
+                        </a>
+                        <span class="d-none d-print-inline fw-bold text-dark">{{ count }} Members</span>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="progress flex-grow-1 no-print" style="height: 8px; border-radius: 10px; max-width: 100px;">
+                                <div class="progress-bar bg-primary rounded-pill" style="width: {{ (count / 15) * 100 }}%"></div>
+                            </div>
+                            <span class="ms-2 text-muted small fw-medium">{{ ((count / 15) * 100) | round | int }}%</span>
+                        </div>
+                    </td>
+                    <td class="text-end pe-4 no-print">
+                        <a href="/employees?dept_filter={{ dept }}" class="btn btn-outline-primary btn-sm rounded-circle shadow-sm">
+                            <i class="bi bi-arrow-right-short"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.getElementById('currentDate').innerText = new Date().toLocaleDateString('en-US', {
+        year: 'numeric', month: 'long', day: 'numeric'
+    });
+</script>
+
+<style>
+    /* --- WEB VIEW ENHANCEMENTS --- */
+    .hover-elevate { transition: all 0.2s ease; }
+    .hover-elevate:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(13, 110, 253, 0.1) !important; }
+    .table tbody tr:hover { background-color: #fbfcfe; }
+
+    /* --- PROFESSIONAL PDF ENGINE --- */
+    @media print {
+        .no-print, .sidebar, .navbar, .breadcrumb, .dropdown, .btn, .progress { display: none !important; }
+        @page { size: A4 landscape; margin: 1.5cm; }
+        
+        body { background: white !important; color: black !important; font-family: 'Segoe UI', sans-serif; }
+        .main-content, .container, .container-fluid { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+
+        .print-styled-table { width: 100% !important; border: 1.5pt solid #000 !important; border-collapse: collapse !important; }
+        .print-styled-table th, .print-styled-table td { border: 1pt solid #000 !important; padding: 12px !important; font-size: 10pt !important; color: #000 !important; }
+        .print-styled-table thead th { background-color: #f2f2f2 !important; -webkit-print-color-adjust: exact; font-weight: bold !important; }
+
+        .print-no-shadow { box-shadow: none !important; }
+        .card { break-inside: avoid; border: none; }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,175 @@
+/* --- Professional Color Palette & Variables --- */
+:root {
+    --sidebar-bg: #0f172a;      /* Deep Midnight Blue */
+    --primary-blue: #2563eb;    /* Modern Professional Blue */
+    --accent-blue: #dbeafe;     /* Light Blue for badges */
+    --bg-light: #f1f5f9;        /* Soft background gray */
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+}
+
+/* --- Global Resets --- */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- Sidebar Refinement --- */
+.sidebar {
+    background-color: var(--sidebar-bg);
+    min-height: 100vh;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+}
+
+.nav-link {
+    color: #94a3b8 !important;
+    font-weight: 500;
+    padding: 0.8rem 1rem;
+    transition: all 0.25s ease;
+    border-radius: 10px;
+}
+
+.nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    color: #ffffff !important;
+    background-color: var(--primary-blue) !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* --- Metric Cards (Glassmorphism + Lift) --- */
+.metric-card {
+    background: var(--glass-bg);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.metric-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Data Table Styling --- */
+.table-container {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: var(--card-shadow);
+}
+
+.table thead th {
+    background-color: #f8fafc;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem;
+    border-top: none;
+}
+
+.table tbody td {
+    padding: 1.2rem 1rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* --- Custom Badges --- */
+.badge-performance {
+    background-color: var(--accent-blue);
+    color: var(--primary-blue);
+    font-weight: 600;
+    padding: 0.5em 1em;
+    border-radius: 8px;
+}
+
+/* --- Custom Scrollbar for Elite Feel --- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-light);
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* --- Breadcrumb & Typography --- */
+.breadcrumb-item a {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.fw-bold { font-weight: 700 !important; }
+.tracking-tight { letter-spacing: -0.025em; }
+
+/* --- PRINT MEDIA ENGINE (Professional PDF Formatting) --- */
+@media print {
+    /* 1. Hide interactive elements and navigation */
+    .sidebar, .navbar, .no-print, .btn, .dropdown, .breadcrumb, .quick-link-col, .dropdown-menu {
+        display: none !important;
+    }
+
+    /* 2. Reset layout for A4/Paper */
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        background: white !important;
+    }
+
+    .container, .container-fluid {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* 3. Card & Table Refinement for Ink */
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+        break-inside: avoid; /* Prevents splitting a card across two pages */
+    }
+
+    .table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    /* 4. Color Correction for Printers */
+    .bg-dark {
+        background-color: #0f172a !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .progress-bar {
+        background-color: #2563eb !important;
+        -webkit-print-color-adjust: exact;
+    }
+
+    /* 5. Typography Adjustment */
+    h2, .display-6 {
+        color: #000 !important;
+        font-size: 22pt !important;
+    }
+    
+    body {
+        background: white !important;
+        font-size: 11pt;
+    }
+}

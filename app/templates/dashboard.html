@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}Executive Dashboard{% endblock %}
+{% block breadcrumb %}Executive Overview{% endblock %}
+
+{% block content %}
+<center><h2 class="fw-bold text-dark mb-1">Employee Performance & Salary Management System</h2></center>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-dark mb-1">Executive Overview</h2>
+        <p class="text-muted small mb-0">Real-time Analytics | Performance & Payroll Insights</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/" class="btn btn-primary shadow-sm rounded-3 btn-sm px-3">
+            <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card metric-card p-3 h-100 border-0 shadow-sm rounded-4">
+            <div class="d-flex align-items-center mb-2">
+                <div class="bg-primary bg-opacity-10 p-2 rounded-3 me-2">
+                    <i class="bi bi-star-fill text-primary small"></i>
+                </div>
+                <small class="text-muted fw-semibold text-uppercase" style="font-size: 0.7rem;">Avg. Performance</small>
+            </div>
+            <h3 class="fw-bold mb-0">{{ stats.avg_perf }}</h3>
+            <span class="text-success small" style="font-size: 0.75rem;"><i class="bi bi-graph-up me-1"></i> Stable</span>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card metric-card p-3 h-100 border-0 shadow-sm rounded-4">
+            <div class="d-flex align-items-center mb-2">
+                <div class="bg-success bg-opacity-10 p-2 rounded-3 me-2">
+                    <i class="bi bi-currency-dollar text-success small"></i>
+                </div>
+                <small class="text-muted fw-semibold text-uppercase" style="font-size: 0.7rem;">Total Budget</small>
+            </div>
+            <h3 class="fw-bold mb-0">${{ stats.total_budget }}</h3>
+            <span class="text-muted small" style="font-size: 0.75rem;">Annualized</span>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card metric-card p-3 h-100 border-0 shadow-sm rounded-4">
+            <div class="d-flex align-items-center mb-2">
+                <div class="bg-warning bg-opacity-10 p-2 rounded-3 me-2">
+                    <i class="bi bi-trophy-fill text-warning small"></i>
+                </div>
+                <small class="text-muted fw-semibold text-uppercase" style="font-size: 0.7rem;">Star Talent</small>
+            </div>
+            <h3 class="fw-bold mb-0">{{ stats.top_performers }}</h3>
+            <span class="text-muted small" style="font-size: 0.75rem;">Score > 4.5</span>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card metric-card p-3 h-100 border-0 shadow-sm rounded-4">
+            <div class="d-flex align-items-center mb-2">
+                <div class="bg-info bg-opacity-10 p-2 rounded-3 me-2">
+                    <i class="bi bi-lightning-charge-fill text-info small"></i>
+                </div>
+                <small class="text-muted fw-semibold text-uppercase" style="font-size: 0.7rem;">Elite Pay Gap</small>
+            </div>
+            <h3 class="fw-bold mb-0">${{ stats.salary_90th }}</h3>
+            <span class="text-muted small" style="font-size: 0.75rem;">90th Percentile</span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h6 class="fw-bold mb-0 text-dark">Departmental Salary Spread</h6>
+                <span class="badge bg-light text-dark border fw-normal">Avg vs Max Cap</span>
+            </div>
+            <div style="height: 320px; position: relative;">
+                <canvas id="salarySpreadChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+            <div class="card-header bg-white py-3 px-4 border-0 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold mb-0 text-dark">Top Performers</h6>
+                <a href="/employees" class="small text-decoration-none fw-semibold">View All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" style="font-size: 0.85rem;">
+                    <thead class="bg-light">
+                        <tr class="text-muted x-small text-uppercase">
+                            <th class="ps-4">Employee</th>
+                            <th>Score</th>
+                            <th class="text-end pe-4">Salary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emp in employees[:6] %}
+                        <tr>
+                            <td class="ps-4">
+                                <div class="fw-bold text-dark">{{ emp.name }}</div>
+                                <div class="text-muted x-small">{{ emp.department }}</div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="me-2 fw-bold text-primary">{{ emp.performance_score }}</span>
+                                    <div class="progress w-50" style="height: 4px; border-radius: 10px;">
+                                        <div class="progress-bar bg-primary" style="width: {{ (emp.performance_score / 5) * 100 }}%"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-end pe-4 fw-medium text-dark">${{ "{:,.0f}".format(emp.salary) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .x-small { font-size: 0.7rem; }
+    .metric-card h3 { font-size: 1.5rem; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('salarySpreadChart').getContext('2d');
+        const labels = {{ stats.dept_details.keys() | list | tojson }};
+        const avgSalaries = [{% for dept in stats.dept_details.values() %} {{ dept.avg | replace(',', '') }}, {% endfor %}];
+        const maxSalaries = [{% for dept in stats.dept_details.values() %} {{ dept.max_val | replace(',', '') }}, {% endfor %}];
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Average',
+                        data: avgSalaries,
+                        backgroundColor: '#0d6efd',
+                        borderRadius: 4,
+                        barPercentage: 0.5,
+                        order: 1
+                    },
+                    {
+                        label: 'Maximum',
+                        data: maxSalaries,
+                        backgroundColor: '#cbd5e0', 
+                        borderColor: '#a0aec0',
+                        borderWidth: 1,
+                        borderRadius: 4,
+                        barPercentage: 0.8,
+                        order: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { 
+                        display: true, 
+                        position: 'bottom', 
+                        labels: { boxWidth: 12, font: { size: 10 } } 
+                    },
+                    tooltip: { backgroundColor: '#212529' }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { borderDash: [5, 5], color: '#f0f0f0', drawBorder: false },
+                        ticks: { font: { size: 10 }, callback: v => '$' + v.toLocaleString() }
+                    },
+                    x: { 
+                        grid: { display: false },
+                        ticks: { font: { size: 10, weight: 'bold' } }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

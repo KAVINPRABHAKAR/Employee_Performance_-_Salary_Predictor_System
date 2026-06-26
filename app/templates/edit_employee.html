@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Employee: {{ emp.name }}{% endblock %}
+{% block breadcrumb %}Edit Employee{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="bg-primary" style="height: 6px;"></div>
+                
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 70px; height: 70px;">
+                            <i class="bi bi-person-gear fs-2"></i>
+                        </div>
+                        <h3 class="fw-bold text-dark mb-1">Update Personnel File</h3>
+                        <p class="text-muted small">Modifying records for <span class="text-primary fw-bold">{{ emp.name }}</span> (ID: #{{ emp.id }})</p>
+                    </div>
+
+                    <form action="/employees/update/{{ emp.id }}" method="POST">
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label class="form-label small fw-bold text-secondary uppercase-label">Full Name</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-0"><i class="bi bi-person text-muted"></i></span>
+                                    <input type="text" name="name" class="form-control bg-light border-0 py-2 shadow-none" value="{{ emp.name }}" required>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label small fw-bold text-secondary uppercase-label">Corporate Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-0"><i class="bi bi-envelope text-muted"></i></span>
+                                    <input type="email" name="email" class="form-control bg-light border-0 py-2 shadow-none" value="{{ emp.email }}" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-secondary uppercase-label">Department</label>
+                                <select name="department" class="form-select bg-light border-0 py-2 shadow-none" required>
+                                    <option value="Engineering" {% if emp.department == 'Engineering' %}selected{% endif %}>Engineering</option>
+                                    <option value="Sales" {% if emp.department == 'Sales' %}selected{% endif %}>Sales</option>
+                                    <option value="Product" {% if emp.department == 'Product' %}selected{% endif %}>Product</option>
+                                    <option value="Marketing" {% if emp.department == 'Marketing' %}selected{% endif %}>Marketing</option>
+                                    <option value="Human Resources" {% if emp.department == 'Human Resources' %}selected{% endif %}>Human Resources</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-secondary uppercase-label">Designation</label>
+                                <select name="designation" class="form-select bg-light border-0 py-2 shadow-none" required>
+                                    <option value="Software Engineer" {% if emp.designation == 'Software Engineer' %}selected{% endif %}>Software Engineer</option>
+                                    <option value="Senior Developer" {% if emp.designation == 'Senior Developer' %}selected{% endif %}>Senior Developer</option>
+                                    <option value="Project Manager" {% if emp.designation == 'Project Manager' %}selected{% endif %}>Project Manager</option>
+                                    <option value="HR Specialist" {% if emp.designation == 'HR Specialist' %}selected{% endif %}>HR Specialist</option>
+                                    <option value="Sales Executive" {% if emp.designation == 'Sales Executive' %}selected{% endif %}>Sales Executive</option>
+                                    <option value="Product Designer" {% if emp.designation == 'Product Designer' %}selected{% endif %}>Product Designer</option>
+                                    <option value="Marketing Manager" {% if emp.designation == 'Marketing Manager' %}selected{% endif %}>Marketing Manager</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-secondary uppercase-label">Annual Salary ($)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-0 text-muted small">$</span>
+                                    <input type="number" name="salary" class="form-control bg-light border-0 py-2 shadow-none fw-bold" value="{{ emp.salary }}" required>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-secondary uppercase-label">Performance (0-5)</label>
+                                <input type="number" step="0.1" name="performance_score" class="form-control bg-light border-0 py-2 shadow-none text-center fw-bold" value="{{ emp.performance_score }}" min="0" max="5" required>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-3 mt-5">
+                            <button type="submit" class="btn btn-primary rounded-3 py-3 fw-bold shadow-sm">
+                                <i class="bi bi-check2-circle me-2"></i> Commit Changes
+                            </button>
+                            <a href="/employees" class="btn btn-link text-decoration-none text-muted small py-0">
+                                Dismiss and return to directory
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p class="text-muted" style="font-size: 0.75rem;">
+                    <i class="bi bi-shield-lock me-1"></i> Data integrity is maintained via SQLAlchemy ORM
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .uppercase-label {
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 0.65rem !important;
+    }
+    .form-control:focus, .form-select:focus {
+        background-color: #fff !important;
+        border: 1px solid #0d6efd !important;
+    }
+    .input-group-text {
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock %}

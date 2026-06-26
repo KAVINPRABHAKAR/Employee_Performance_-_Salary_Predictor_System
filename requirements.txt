@@ -1,0 +1,12 @@
+# Employee Performance & Salary Management System
+
+mysql-connector-python
+numpy
+python-dotenv
+fastapi==0.109.0
+uvicorn==0.27.0
+jinja2==3.1.3
+python-multipart==0.0.6
+sqlalchemy==2.0.25
+pandas==2.2.0
+xlsxwriter==3.1.9
